@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horário 2026 – Escola Municipal Januário Eleodoro de Lima</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --card: #fffdf8;
+    --primary: #1a3a2a;
+    --accent: #e8a020;
+    --accent2: #c04a2a;
+    --text: #1a1a1a;
+    --muted: #6b6b5a;
+    --border: #d4cebf;
+    --mat-color: #1a3a2a;
+    --vest-color: #8b2020;
+    --seg: #f0f7f0;
+    --ter: #f7f3e8;
+    --qua: #e8f0f7;
+    --qui: #f7e8f0;
+    --sex: #f0e8f7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(26,58,42,0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(232,160,32,0.06) 0%, transparent 50%);
+  }
+
+  header {
+    background: var(--primary);
+    color: white;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: rgba(232,160,32,0.15);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -30px;
+    width: 180px; height: 180px;
+    background: rgba(232,160,32,0.08);
+    border-radius: 50%;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    margin-bottom: 0.8rem;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    position: relative;
+    z-index: 1;
+  }
+
+  header p {
+    color: rgba(255,255,255,0.65);
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .turno-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 2rem 1rem 0;
+  }
+
+  .turno-tab {
+    padding: 0.7rem 2.2rem;
+    border: 2px solid var(--primary);
+    background: transparent;
+    color: var(--primary);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .turno-tab:hover { background: var(--primary); color: white; }
+  .turno-tab.active { background: var(--primary); color: white; }
+  .turno-tab.active.vest { background: var(--vest-color); border-color: var(--vest-color); }
+  .turno-tab.vest:hover { background: var(--vest-color); border-color: var(--vest-color); color: white; }
+
+  .sun-icon::before { content: '☀'; }
+  .moon-icon::before { content: '🌙'; font-size: 0.85em; }
+
+  .container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .turno-section { display: none; }
+  .turno-section.active { display: block; }
+
+  .turno-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+  }
+
+  .turno-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--primary);
+  }
+
+  .turno-section.vest .turno-header h2 { color: var(--vest-color); }
+
+  .classes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 900px) {
+    .classes-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 480px) {
+    header {
+      padding: 1.8rem 1rem 1.4rem;
+    }
+
+    header h1 {
+      font-size: 1.3rem;
+    }
+
+    header p {
+      font-size: 0.78rem;
+    }
+
+    .turno-tabs {
+      padding: 1.2rem 1rem 0;
+      gap: 0.4rem;
+    }
+
+    .turno-tab {
+      padding: 0.6rem 1.3rem;
+      font-size: 0.82rem;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .container {
+      padding: 1rem 0.6rem 2rem;
+    }
+
+    .turno-header h2 {
+      font-size: 1.1rem;
+    }
+
+    .turno-header {
+      padding: 0.7rem 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .classes-grid {
+      gap: 1rem;
+    }
+
+    .class-header {
+      padding: 0.8rem 1rem;
+    }
+
+    .class-header h3 {
+      font-size: 1.1rem;
+    }
+
+    .day-label {
+      padding: 0.45rem 1rem;
+      font-size: 0.62rem;
+    }
+
+    .slot {
+      grid-template-columns: 80px 1fr;
+      padding: 0.45rem 1rem;
+      gap: 0.3rem;
+    }
+
+    .slot-time {
+      font-size: 0.63rem;
+    }
+
+    .slot-subject {
+      font-size: 0.76rem;
+    }
+
+    .slot-teacher {
+      font-size: 0.65rem;
+    }
+
+    .subject-dot {
+      width: 7px;
+      height: 7px;
+      margin-right: 4px;
+    }
+
+    .legend {
+      padding: 1rem;
+    }
+
+    .legend-grid {
+      gap: 0.5rem;
+    }
+
+    .legend-item {
+      font-size: 0.72rem;
+    }
+
+    .class-card {
+      border-radius: 12px;
+    }
+  }
+
+  /* Very small screens */
+  @media (max-width: 360px) {
+    .slot {
+      grid-template-columns: 72px 1fr;
+      padding: 0.4rem 0.75rem;
+    }
+
+    .slot-content {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.1rem;
+    }
+
+    .slot-teacher {
+      text-align: left;
+      padding-left: 11px;
+    }
+
+    .turno-tab {
+      padding: 0.55rem 0.8rem;
+      font-size: 0.78rem;
+    }
+  }
+
+  .class-card {
+    background: var(--card);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .class-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  }
+
+  .class-header {
+    padding: 1rem 1.4rem;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .turno-section.vest .class-header { background: var(--vest-color); }
+
+  .class-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .class-header span {
+    font-size: 0.75rem;
+    opacity: 0.75;
+    letter-spacing: 0.08em;
+  }
+
+  .day-section { border-bottom: 1px solid var(--border); }
+  .day-section:last-child { border-bottom: none; }
+
+  .day-label {
+    padding: 0.55rem 1.4rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .day-seg { background: var(--seg); color: #1a5c2a; }
+  .day-ter { background: var(--ter); color: #7a5a10; }
+  .day-qua { background: var(--qua); color: #10407a; }
+  .day-qui { background: var(--qui); color: #7a1060; }
+  .day-sex { background: var(--sex); color: #60107a; }
+
+  .slots {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slot {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    align-items: center;
+    padding: 0.45rem 1.4rem;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    transition: background 0.15s;
+  }
+
+  .slot:last-child { border-bottom: none; }
+  .slot:hover { background: rgba(0,0,0,0.02); }
+
+  .slot-time {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .slot-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .slot-subject {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .slot-teacher {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 400;
+    text-align: right;
+  }
+
+  .subject-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-right: 6px;
+  }
+
+  .slot-left { display: flex; align-items: center; }
+
+  /* Subject colors */
+  .s-port { background: #3b82f6; }
+  .s-mat { background: #ef4444; }
+  .s-hist { background: #f59e0b; }
+  .s-geo { background: #10b981; }
+  .s-cien { background: #8b5cf6; }
+  .s-arte { background: #ec4899; }
+  .s-ing { background: #06b6d4; }
+  .s-ed { background: #84cc16; }
+  .s-rel { background: #f97316; }
+  .s-lpt { background: #6366f1; }
+
+  .legend {
+    margin: 2rem 0 0;
+    padding: 1.2rem 1.5rem;
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .legend h4 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+
+  .legend-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">Ano Letivo 2026</div>
+  <h1>Escola Municipal<br>Januário Eleodoro de Lima</h1>
+  <p>Grade de Horários — 6º ao 9º Ano</p>
+</header>
+
+<div class="turno-tabs">
+  <button class="turno-tab active" onclick="switchTurno('mat', this)"><span class="sun-icon"></span> Matutino</button>
+  <button class="turno-tab vest" onclick="switchTurno('vest', this)"><span class="moon-icon"></span> Vespertino</button>
+</div>
+
+<div class="container">
+
+  <!-- MATUTINO -->
+  <div id="mat" class="turno-section active">
+    <div class="turno-header"><h2>Turno Matutino · 7h25 às 11h30</h2></div>
+    <div class="classes-grid" id="mat-grid"></div>
+    <div class="legend">
+      <h4>Legenda de Disciplinas</h4>
+      <div class="legend-grid" id="legend"></div>
+    </div>
+  </div>
+
+  <!-- VESPERTINO -->
+  <div id="vest" class="turno-section">
+    <div class="turno-header"><h2>Turno Vespertino · 13h00 às 17h00</h2></div>
+    <div class="classes-grid" id="vest-grid"></div>
+  </div>
+
+</div>
+
+<footer>Escola Municipal Januário Eleodoro de Lima · Salinas da Margarida</footer>
+
+<script>
+const DAYS = [
+  { key: 'seg', label: 'Segunda-Feira', cls: 'day-seg' },
+  { key: 'ter', label: 'Terça-Feira',   cls: 'day-ter' },
+  { key: 'qua', label: 'Quarta-Feira',  cls: 'day-qua' },
+  { key: 'qui', label: 'Quinta-Feira',  cls: 'day-qui' },
+  { key: 'sex', label: 'Sexta-Feira',   cls: 'day-sex' },
+];
+
+const SUBJECTS = {
+  'PORTUGUÊS':    { abbr: 'port', cls: 's-port', color: '#3b82f6' },
+  'MATEMÁTICA':   { abbr: 'mat',  cls: 's-mat',  color: '#ef4444' },
+  'HISTÓRIA':     { abbr: 'hist', cls: 's-hist',  color: '#f59e0b' },
+  'GEOGRAFIA':    { abbr: 'geo',  cls: 's-geo',   color: '#10b981' },
+  'CIÊNCIAS':     { abbr: 'cien', cls: 's-cien',  color: '#8b5cf6' },
+  'ARTE':         { abbr: 'arte', cls: 's-arte',  color: '#ec4899' },
+  'INGLÊS':       { abbr: 'ing',  cls: 's-ing',   color: '#06b6d4' },
+  'ED. FÍSICA':   { abbr: 'ed',   cls: 's-ed',    color: '#84cc16' },
+  'RELIGIÃO':     { abbr: 'rel',  cls: 's-rel',   color: '#f97316' },
+  'LPT':          { abbr: 'lpt',  cls: 's-lpt',   color: '#6366f1' },
+  'INGLES':       { abbr: 'ing',  cls: 's-ing',   color: '#06b6d4' },
+};
+
+function getSubjectInfo(raw) {
+  const up = raw.toUpperCase();
+  for (const [key, val] of Object.entries(SUBJECTS)) {
+    if (up.includes(key)) return { name: key === 'INGLES' ? 'INGLÊS' : key, ...val };
+  }
+  return { name: raw, abbr: 'x', cls: 's-port', color: '#999' };
+}
+
+function parseSlot(str) {
+  const parts = str.trim().split(/[-–]/);
+  const raw = parts[0].trim();
+  const teacher = parts.slice(1).join('').trim();
+  const info = getSubjectInfo(raw);
+  return { subject: info.name, teacher, cls: info.cls };
+}
+
+// MATUTINO DATA
+const matData = {
+  '6º M1': {
+    seg: [
+      { time: '7:25–8:15',   raw: 'HISTÓRIA - LENE' },
+      { time: '8:15–9:00',   raw: 'HISTÓRIA - LENE' },
+      { time: '9:00–9:45',   raw: 'PORTUGUÊS – LÍVIA' },
+      { time: '10:00–10:45', raw: 'PORTUGUÊS – LÍVIA' },
+      { time: '10:45–11:30', raw: 'PORTUGUÊS – LÍVIA' },
+    ],
+    ter: [
+      { time: '7:25–8:15',   raw: 'CIÊNCIAS - LU' },
+      { time: '8:15–9:00',   raw: 'CIÊNCIAS - LU' },
+      { time: '9:00–9:45',   raw: 'ARTE - ANA LUCIA' },
+      { time: '10:00–10:45', raw: 'MATEMÁTICA - VALNEIDE' },
+      { time: '10:45–11:30', raw: 'MATEMÁTICA - VALNEIDE' },
+    ],
+    qua: [
+      { time: '7:25–8:15',   raw: 'PORTUGUÊS – LÍVIA' },
+      { time: '8:15–9:00',   raw: 'PORTUGUÊS – LÍVIA' },
+      { time: '9:00–9:45',   raw: 'RELIGIÃO – ANELIESE' },
+      { time: '10:00–10:45', raw: 'LPT - SÉRGIO' },
+      { time: '10:45–11:30', raw: 'LPT - SÉRGIO' },
+    ],
+    qui: [
+      { time: '7:25–8:15',   raw: 'ARTE - ANA LUCIA' },
+      { time: '8:15–9:00',   raw: 'MATEMÁTICA - VALNEIDE' },
+      { time: '9:00–9:45',   raw: 'MATEMÁTICA - VALNEIDE' },
+      { time: '10:00–10:45', raw: 'ED. FÍSICA – LEANDRO' },
+      { time: '10:45–11:30', raw: 'ED. FÍSICA – LEANDRO' },
+    ],
+    sex: [
+      { time: '7:25–8:15',   raw: 'INGLÊS - DEISIANE' },
+      { time: '8:15–9:00',   raw: 'INGLÊS - DEISIANE' },
+      { time: '9:00–9:45',   raw: 'CIÊNCIAS - LU' },
+      { time: '10:00–10:45', raw: 'GEOGRAFIA - ANELIESE' },
+      { time: '10:45–11:30', raw: 'GEOGRAFIA - ANELIESE' },
+    ],
+  },
+  '7º M1': {
+    seg: [
+      { time: '7:25–8:15',   raw: 'PORTUGUÊS – LÍVIA' },
+      { time: '8:15–9:00',   raw: 'PORTUGUÊS – LÍVIA' },
+      { time: '9:00–9:45',   raw: 'HISTÓRIA - LENE' },
+      { time: '10:00–10:45', raw: 'LPT - SÉRGIO' },
+      { time: '10:45–11:30', raw: 'LPT - SÉRGIO' },
+    ],
+    ter: [
+      { time: '7:25–8:15',   raw: 'MATEMÁTICA - VALNEIDE' },
+      { time: '8:15–9:00',   raw: 'MATEMÁTICA - VALNEIDE' },
+      { time: '9:00–9:45',   raw: 'MATEMÁTICA - VALNEIDE' },
+      { time: '10:00–10:45', raw: 'CIÊNCIAS - LU' },
+      { time: '10:45–11:30', raw: 'CIÊNCIAS - LU' },
+    ],
+    qua: [
+      { time: '7:25–8:15',   raw: 'RELIGIÃO – ANELIESE' },
+      { time: '8:15–9:00',   raw: 'CIÊNCIAS - LU' },
+      { time: '9:00–9:45',   raw: 'PORTUGUÊS – LÍVIA' },
+      { time: '10:00–10:45', raw: 'PORTUGUÊS – LÍVIA' },
+      { time: '10:45–11:30', raw: 'PORTUGUÊS – LÍVIA' },
+    ],
+    qui: [
+      { time: '7:25–8:15',   raw: 'INGLÊS - DEISIANE' },
+      { time: '8:15–9:00',   raw: 'INGLÊS - DEISIANE' },
+      { time: '9:00–9:45',   raw: 'ARTE - ANA LUCIA' },
+      { time: '10:00–10:45', raw: 'ARTE - ANA LUCIA' },
+      { time: '10:45–11:30', raw: 'MATEMÁTICA - VALNEIDE' },
+    ],
+    sex: [
+      { time: '7:25–8:15',   raw: 'GEOGRAFIA - ANELIESE' },
+      { time: '8:15–9:00',   raw: 'GEOGRAFIA - ANELIESE' },
+      { time: '9:00–9:45',   raw: 'HISTÓRIA - LENE' },
+      { time: '10:00–10:45', raw: 'ED. FÍSICA – LEANDRO' },
+      { time: '10:45–11:30', raw: 'ED. FÍSICA – LEANDRO' },
+    ],
+  },
+  '8º M1': {
+    seg: [
+      { time: '7:25–8:15',   raw: 'PORTUGUÊS - ANA LUCIA' },
+      { time: '8:15–9:00',   raw: 'PORTUGUÊS - ANA LUCIA' },
+      { time: '9:00–9:45',   raw: 'PORTUGUÊS - ANA LUCIA' },
+      { time: '10:00–10:45', raw: 'CIÊNCIAS - EDSON' },
+      { time: '10:45–11:30', raw: 'CIÊNCIAS - EDSON' },
+    ],
+    ter: [
+      { time: '7:25–8:15',   raw: 'LPT - SÉRGIO' },
+      { time: '8:15–9:00',   raw: 'LPT - SÉRGIO' },
+      { time: '9:00–9:45',   raw: 'ARTE - ANA LUCIA' },
+      { time: '10:00–10:45', raw: 'MATEMÁTICA – LUCIENE' },
+      { time: '10:45–11:30', raw: 'MATEMÁTICA – LUCIENE' },
+    ],
+    qua: [
+      { time: '7:25–8:15',   raw: 'PORTUGUÊS - ANA LUCIA' },
+      { time: '8:15–9:00',   raw: 'PORTUGUÊS - ANA LUCIA' },
+      { time: '9:00–9:45',   raw: 'ARTE - ANA LUCIA' },
+      { time: '10:00–10:45', raw: 'GEOGRAFIA - ANELIESE' },
+      { time: '10:45–11:30', raw: 'GEOGRAFIA - ANELIESE' },
+    ],
+    qui: [
+      { time: '7:25–8:15',   raw: 'MATEMÁTICA – LUCIENE' },
+      { time: '8:15–9:00',   raw: 'MATEMÁTICA – LUCIENE' },
+      { time: '9:00–9:45',   raw: 'CIÊNCIAS - EDSON' },
+      { time: '10:00–10:45', raw: 'RELIGIÃO - ANELIESE' },
+      { time: '10:45–11:30', raw: 'INGLÊS - DEISIANE' },
+    ],
+    sex: [
+      { time: '7:25–8:15',   raw: 'ED. FÍSICA – LEANDRO' },
+      { time: '8:15–9:00',   raw: 'ED. FÍSICA – LEANDRO' },
+      { time: '9:00–9:45',   raw: 'INGLÊS - DEISIANE' },
+      { time: '10:00–10:45', raw: 'HISTÓRIA - LENE' },
+      { time: '10:45–11:30', raw: 'HISTÓRIA - LENE' },
+    ],
+  },
+  '9º M1': {
+    seg: [
+      { time: '7:25–8:15',   raw: 'PORTUGUÊS - SÉRGIO' },
+      { time: '8:15–9:00',   raw: 'PORTUGUÊS - SÉRGIO' },
+      { time: '9:00–9:45',   raw: 'PORTUGUÊS - SÉRGIO' },
+      { time: '10:00–10:45', raw: 'ARTE - ANA LUCIA' },
+      { time: '10:45–11:30', raw: 'ARTE - ANA LUCIA' },
+    ],
+    ter: [
+      { time: '7:25–8:15',   raw: 'MATEMÁTICA – LUCIENE' },
+      { time: '8:15–9:00',   raw: 'MATEMÁTICA – LUCIENE' },
+      { time: '9:00–9:45',   raw: 'MATEMÁTICA – LUCIENE' },
+      { time: '10:00–10:45', raw: 'LPT - SÉRGIO' },
+      { time: '10:45–11:30', raw: 'LPT - SÉRGIO' },
+    ],
+    qua: [
+      { time: '7:25–8:15',   raw: 'CIÊNCIAS - EDSON' },
+      { time: '8:15–9:00',   raw: 'CIÊNCIAS - EDSON' },
+      { time: '9:00–9:45',   raw: 'GEOGRAFIA - ANELIESE' },
+      { time: '10:00–10:45', raw: 'PORTUGUÊS - SÉRGIO' },
+      { time: '10:45–11:30', raw: 'PORTUGUÊS - SÉRGIO' },
+    ],
+    qui: [
+      { time: '7:25–8:15',   raw: 'GEOGRAFIA - ANELIESE' },
+      { time: '8:15–9:00',   raw: 'ED. FÍSICA – LEANDRO' },
+      { time: '9:00–9:45',   raw: 'ED. FÍSICA – LEANDRO' },
+      { time: '10:00–10:45', raw: 'MATEMÁTICA – LUCIENE' },
+      { time: '10:45–11:30', raw: 'CIÊNCIAS - EDSON' },
+    ],
+    sex: [
+      { time: '7:25–8:15',   raw: 'HISTÓRIA - LENE' },
+      { time: '8:15–9:00',   raw: 'HISTÓRIA - LENE' },
+      { time: '9:00–9:45',   raw: 'RELIGIÃO – ANELIESE' },
+      { time: '10:00–10:45', raw: 'INGLÊS - DEISIANE' },
+      { time: '10:45–11:30', raw: 'INGLÊS - DEISIANE' },
+    ],
+  },
+};
+
+// VESPERTINO DATA
+const vestData = {
+  '6º V1': {
+    seg: [
+      { time: '13:00–13:45', raw: 'CIÊNCIAS – LU' },
+      { time: '13:45–14:30', raw: 'CIÊNCIAS – LU' },
+      { time: '14:30–15:15', raw: 'CIÊNCIAS – LU' },
+      { time: '15:30–16:15', raw: 'GEOGRAFIA - ANELIESE' },
+      { time: '16:15–17:00', raw: 'GEOGRAFIA - ANELIESE' },
+    ],
+    ter: [
+      { time: '13:00–13:45', raw: 'MATEMÁTICA – VALNEIDE' },
+      { time: '13:45–14:30', raw: 'MATEMÁTICA – VALNEIDE' },
+      { time: '14:30–15:15', raw: 'ARTE – ANA LUCIA' },
+      { time: '15:30–16:15', raw: 'PORTUGUÊS – LÍVIA' },
+      { time: '16:15–17:00', raw: 'PORTUGUÊS – LÍVIA' },
+    ],
+    qua: [
+      { time: '13:00–13:45', raw: 'INGLES - DEISIANE' },
+      { time: '13:45–14:30', raw: 'INGLES - DEISIANE' },
+      { time: '14:30–15:15', raw: 'RELIGIÃO – ANELIESE' },
+      { time: '15:30–16:15', raw: 'HISTÓRIA – LENE' },
+      { time: '16:15–17:00', raw: 'HISTÓRIA – LENE' },
+    ],
+    qui: [
+      { time: '13:00–13:45', raw: 'ARTE – ANA LUCIA' },
+      { time: '13:45–14:30', raw: 'LPT - SÉRGIO' },
+      { time: '14:30–15:15', raw: 'LPT - SÉRGIO' },
+      { time: '15:30–16:15', raw: 'ED. FÍSICA – LEANDRO' },
+      { time: '16:15–17:00', raw: 'ED. FÍSICA – LEANDRO' },
+    ],
+    sex: [
+      { time: '13:00–13:45', raw: 'MATEMÁTICA – VALNEIDE' },
+      { time: '13:45–14:30', raw: 'MATEMÁTICA – VALNEIDE' },
+      { time: '14:30–15:15', raw: 'PORTUGUÊS – LÍVIA' },
+      { time: '15:30–16:15', raw: 'PORTUGUÊS – LÍVIA' },
+      { time: '16:15–17:00', raw: 'PORTUGUÊS – LÍVIA' },
+    ],
+  },
+  '7º V1': {
+    seg: [
+      { time: '13:00–13:45', raw: 'GEOGRAFIA - ANELIESE' },
+      { time: '13:45–14:30', raw: 'GEOGRAFIA - ANELIESE' },
+      { time: '14:30–15:15', raw: 'PORTUGUÊS - ANA LÚCIA' },
+      { time: '15:30–16:15', raw: 'PORTUGUÊS - ANA LÚCIA' },
+      { time: '16:15–17:00', raw: 'PORTUGUÊS - ANA LÚCIA' },
+    ],
+    ter: [
+      { time: '13:00–13:45', raw: 'LPT - SÉRGIO' },
+      { time: '13:45–14:30', raw: 'LPT - SÉRGIO' },
+      { time: '14:30–15:15', raw: 'PORTUGUÊS - ANA LÚCIA' },
+      { time: '15:30–16:15', raw: 'MATEMÁTICA - VALNEIDE' },
+      { time: '16:15–17:00', raw: 'MATEMÁTICA – VALNEIDE' },
+    ],
+    qua: [
+      { time: '13:00–13:45', raw: 'ARTE - ANA LUCIA' },
+      { time: '13:45–14:30', raw: 'ARTE - ANA LUCIA' },
+      { time: '14:30–15:15', raw: 'INGLES - DEISIANE' },
+      { time: '15:30–16:15', raw: 'INGLES - DEISIANE' },
+      { time: '16:15–17:00', raw: 'RELIGIÃO – ANELIESE' },
+    ],
+    qui: [
+      { time: '13:00–13:45', raw: 'PORTUGUÊS - ANA LÚCIA' },
+      { time: '13:45–14:30', raw: 'ED. FÍSICA – LEANDRO' },
+      { time: '14:30–15:15', raw: 'ED. FÍSICA – LEANDRO' },
+      { time: '15:30–16:15', raw: 'CIÊNCIAS - LU' },
+      { time: '16:15–17:00', raw: 'CIÊNCIAS - LU' },
+    ],
+    sex: [
+      { time: '13:00–13:45', raw: 'CIÊNCIAS - LU' },
+      { time: '13:45–14:30', raw: 'HISTÓRIA – LENE' },
+      { time: '14:30–15:15', raw: 'HISTÓRIA – LENE' },
+      { time: '15:30–16:15', raw: 'MATEMÁTICA - VALNEIDE' },
+      { time: '16:15–17:00', raw: 'MATEMÁTICA – VALNEIDE' },
+    ],
+  },
+  '8º V1': {
+    seg: [
+      { time: '13:00–13:45', raw: 'PORTUGUÊS - ANA LÚCIA' },
+      { time: '13:45–14:30', raw: 'PORTUGUÊS - ANA LÚCIA' },
+      { time: '14:30–15:15', raw: 'INGLES - DEISIANE' },
+      { time: '15:30–16:15', raw: 'MATEMÁTICA - LUCIENE' },
+      { time: '16:15–17:00', raw: 'MATEMÁTICA - LUCIENE' },
+    ],
+    ter: [
+      { time: '13:00–13:45', raw: 'ARTE – ANA LUCIA' },
+      { time: '13:45–14:30', raw: 'ARTE – ANA LUCIA' },
+      { time: '14:30–15:15', raw: 'RELIGIÃO - ANELIESE' },
+      { time: '15:30–16:15', raw: 'GEOGRAFIA - ANELIESE' },
+      { time: '16:15–17:00', raw: 'GEOGRAFIA - ANELIESE' },
+    ],
+    qua: [
+      { time: '13:00–13:45', raw: 'INGLES - DEISIANE' },
+      { time: '13:45–14:30', raw: 'HISTÓRIA – LENE' },
+      { time: '14:30–15:15', raw: 'HISTÓRIA – LENE' },
+      { time: '15:30–16:15', raw: 'LPT - SÉRGIO' },
+      { time: '16:15–17:00', raw: 'LPT - SÉRGIO' },
+    ],
+    qui: [
+      { time: '13:00–13:45', raw: 'MATEMÁTICA - LUCIENE' },
+      { time: '13:45–14:30', raw: 'MATEMÁTICA - LUCIENE' },
+      { time: '14:30–15:15', raw: 'CIÊNCIAS - EDSON' },
+      { time: '15:30–16:15', raw: 'PORTUGUÊS - ANA LÚCIA' },
+      { time: '16:15–17:00', raw: 'PORTUGUÊS - ANA LÚCIA' },
+    ],
+    sex: [
+      { time: '13:00–13:45', raw: 'ED. FÍSICA – LEANDRO' },
+      { time: '13:45–14:30', raw: 'ED. FÍSICA – LEANDRO' },
+      { time: '14:30–15:15', raw: 'CIÊNCIAS - EDSON' },
+      { time: '15:30–16:15', raw: 'CIÊNCIAS - EDSON' },
+      { time: '16:15–17:00', raw: 'CIÊNCIAS - EDSON' },
+    ],
+  },
+  '9º V1': {
+    seg: [
+      { time: '13:00–13:45', raw: 'MATEMÁTICA - LUCIENE' },
+      { time: '13:45–14:30', raw: 'MATEMÁTICA - LUCIENE' },
+      { time: '14:30–15:15', raw: 'PORTUGUÊS - SÉRGIO' },
+      { time: '15:30–16:15', raw: 'INGLES - DEISIANE' },
+      { time: '16:15–17:00', raw: 'INGLES - DEISIANE' },
+    ],
+    ter: [
+      { time: '13:00–13:45', raw: 'ARTE – ANA LUCIA' },
+      { time: '13:45–14:30', raw: 'GEOGRAFIA - ANELIESE' },
+      { time: '14:30–15:15', raw: 'GEOGRAFIA - ANELIESE' },
+      { time: '15:30–16:15', raw: 'PORTUGUÊS - SÉRGIO' },
+      { time: '16:15–17:00', raw: 'PORTUGUÊS - SÉRGIO' },
+    ],
+    qua: [
+      { time: '13:00–13:45', raw: 'RELIGIÃO - ANELIESE' },
+      { time: '13:45–14:30', raw: 'LPT - SÉRGIO' },
+      { time: '14:30–15:15', raw: 'LPT - SÉRGIO' },
+      { time: '15:30–16:15', raw: 'CIÊNCIAS - EDSON' },
+      { time: '16:15–17:00', raw: 'CIÊNCIAS - EDSON' },
+    ],
+    qui: [
+      { time: '13:00–13:45', raw: 'PORTUGUÊS - SÉRGIO' },
+      { time: '13:45–14:30', raw: 'PORTUGUÊS - SÉRGIO' },
+      { time: '14:30–15:15', raw: 'ARTE - ANA LUCIA' },
+      { time: '15:30–16:15', raw: 'MATEMÁTICA - LUCIENE' },
+      { time: '16:15–17:00', raw: 'MATEMÁTICA - LUCIENE' },
+    ],
+    sex: [
+      { time: '13:00–13:45', raw: 'HISTÓRIA – LENE' },
+      { time: '13:45–14:30', raw: 'HISTÓRIA – LENE' },
+      { time: '14:30–15:15', raw: 'ED. FÍSICA – LEANDRO' },
+      { time: '15:30–16:15', raw: 'ED. FÍSICA – LEANDRO' },
+      { time: '16:15–17:00', raw: 'CIÊNCIAS - EDSON' },
+    ],
+  },
+};
+
+function buildCard(turmaName, turmaData, isVest) {
+  const card = document.createElement('div');
+  card.className = 'class-card';
+
+  const header = document.createElement('div');
+  header.className = 'class-header';
+  header.innerHTML = `<h3>${turmaName}</h3><span>${isVest ? 'Vespertino' : 'Matutino'}</span>`;
+  card.appendChild(header);
+
+  DAYS.forEach(day => {
+    const slots = turmaData[day.key];
+    if (!slots) return;
+
+    const section = document.createElement('div');
+    section.className = 'day-section';
+
+    const label = document.createElement('div');
+    label.className = `day-label ${day.cls}`;
+    label.textContent = day.label;
+    section.appendChild(label);
+
+    const slotsDiv = document.createElement('div');
+    slotsDiv.className = 'slots';
+
+    slots.forEach(s => {
+      const info = parseSlot(s.raw);
+      const slot = document.createElement('div');
+      slot.className = 'slot';
+      slot.innerHTML = `
+        <span class="slot-time">${s.time}</span>
+        <div class="slot-content">
+          <div class="slot-left">
+            <span class="subject-dot ${info.cls}"></span>
+            <span class="slot-subject">${info.subject}</span>
+          </div>
+          <span class="slot-teacher">${info.teacher}</span>
+        </div>
+      `;
+      slotsDiv.appendChild(slot);
+    });
+
+    section.appendChild(slotsDiv);
+    card.appendChild(section);
+  });
+
+  return card;
+}
+
+function buildLegend() {
+  const container = document.getElementById('legend');
+  const subjects = [
+    { name: 'Português', cls: 's-port', color: '#3b82f6' },
+    { name: 'Matemática', cls: 's-mat', color: '#ef4444' },
+    { name: 'História', cls: 's-hist', color: '#f59e0b' },
+    { name: 'Geografia', cls: 's-geo', color: '#10b981' },
+    { name: 'Ciências', cls: 's-cien', color: '#8b5cf6' },
+    { name: 'Arte', cls: 's-arte', color: '#ec4899' },
+    { name: 'Inglês', cls: 's-ing', color: '#06b6d4' },
+    { name: 'Ed. Física', cls: 's-ed', color: '#84cc16' },
+    { name: 'Religião', cls: 's-rel', color: '#f97316' },
+    { name: 'LPT', cls: 's-lpt', color: '#6366f1' },
+  ];
+  subjects.forEach(s => {
+    const item = document.createElement('div');
+    item.className = 'legend-item';
+    item.innerHTML = `<span class="legend-dot" style="background:${s.color}"></span>${s.name}`;
+    container.appendChild(item);
+  });
+}
+
+// Build matutino
+const matGrid = document.getElementById('mat-grid');
+Object.entries(matData).forEach(([name, data]) => {
+  matGrid.appendChild(buildCard(name, data, false));
+});
+
+// Build vespertino
+const vestGrid = document.getElementById('vest-grid');
+Object.entries(vestData).forEach(([name, data]) => {
+  vestGrid.appendChild(buildCard(name, data, true));
+});
+
+buildLegend();
+
+function switchTurno(id, btn) {
+  document.querySelectorAll('.turno-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.turno-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
